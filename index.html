@@ -1,13 +1,23 @@
 <!doctype html>
-<html lang="fr">
+<html
+    lang="fr"
+    data-dfws-app="dfwprofiler"
+    data-dfws-default-style="nothing"
+    data-dfws-default-preset="nothing"
+    data-dfws-default-accent="#EF4444"
+>
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>
-        The Profiler
-    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>DFWProfiler — Behavioral &amp; Psychometric Workbench</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000" id="meta-theme-color">
+    <script>(function(){try{var r=document.documentElement,id=r.getAttribute('data-dfws-app')||'dfwprofiler',s=JSON.parse(localStorage.getItem('dfws_theme_v1_'+id)||localStorage.getItem('dfws_theme_v1_shared')||'{}');r.setAttribute('data-dfws-style',s.style||r.getAttribute('data-dfws-default-style')||'nothing');r.setAttribute('data-dfws-preset',s.preset||r.getAttribute('data-dfws-default-preset')||'nothing');if(s.preset==='light')r.setAttribute('data-dfws-scheme','light');}catch(_){}})();</script>
     <meta name="robots" content="noindex,nofollow">
+    <link rel="stylesheet" href="https://ui.dualsfwshield.be/DFWS-Core/css/dfws-core.css" crossorigin="anonymous">
     <!-- CDN pour jsPDF et jsPDF-AutoTable pour l'export PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -97,20 +107,24 @@
             .form-buttons { display: flex; gap: 0.75rem; }
         }
     </style>
+    <link rel="stylesheet" href="dfws-adapter.css">
 </head>
 
 <body>
     <div class="wrap">
         <header>
             <div class="header-controls">
-                <div>
-                    <h1>The Profiler</h1>
-                    <p class="lead">
-                        Application locale — données conservées
-                        uniquement côté client.
-                    </p>
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <img src="icon.svg" alt="DFWProfiler" style="width:36px;height:36px;border-radius:9px;flex-shrink:0;">
+                    <div>
+                        <h1>DFWProfiler</h1>
+                        <p class="lead">
+                            Application locale — données conservées
+                            uniquement côté client.
+                        </p>
+                    </div>
                 </div>
-                <div style="display: flex; gap: 1rem;">
+                <div style="display: flex; gap: 0.65rem; align-items:center;">
                     <div class="lang-switch">
                         <label class="muted" for="langSelect">Lang:</label>
                         <select id="langSelect" aria-label="Choisir la langue">
@@ -118,8 +132,10 @@
                             <option value="en-us.html">En</option>
                         </select>
                     </div>
-                     <div class="theme-switch">
+                    <div class="theme-switch" style="display:flex;gap:6px;">
                         <button id="themeToggle" title="Changer le thème">🌗</button>
+                        <button type="button" id="btn-dfwprofiler-appearance" title="Apparence &amp; Thème DFWS" aria-label="Apparence &amp; Thème DFWS">🎨</button>
+                        <button type="button" id="btn-dfwprofiler-switcher" title="Suite DFWApps" aria-label="Suite DFWApps">⊞</button>
                     </div>
                 </div>
             </div>
@@ -1471,5 +1487,6 @@
             initThemeToggle(); 
         });
     </script>
+    <script type="module" src="dfws-bridge.js"></script>
 </body>
 </html>

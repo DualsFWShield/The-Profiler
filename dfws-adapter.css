@@ -1,0 +1,85 @@
+/* ==========================================================================
+   dfws-adapter.css — DFWS-Core Integration Layer for DFWProfiler
+   ========================================================================== */
+
+:root[data-dfws-app="dfwprofiler"] {
+  --dfws-z-backdrop: 890;
+  --dfws-z-modal: 900;
+  --dfws-z-switcher: 950;
+  --dfws-z-toast: 1000;
+
+  --bg: var(--dfws-bg);
+  --surface: var(--dfws-surface-2);
+  --card: var(--dfws-surface);
+  --text-primary: var(--dfws-text);
+  --text-secondary: var(--dfws-text-secondary);
+  --border: var(--dfws-border);
+  --accent: var(--dfws-accent);
+  --good: var(--dfws-success);
+  --warn: var(--dfws-warning);
+  --bad: var(--dfws-danger);
+  --glass: var(--dfws-accent-soft);
+  --radius: var(--dfws-radius-card);
+}
+
+:root[data-dfws-app="dfwprofiler"] body {
+  background-color: var(--dfws-bg);
+  color: var(--dfws-text);
+  font-family: var(--dfws-font-main);
+  padding-top: var(--dfws-safe-top);
+  padding-bottom: var(--dfws-safe-bottom);
+}
+
+/* Liquid Glass */
+:root[data-dfws-app="dfwprofiler"][data-dfws-style="liquid-glass"] header {
+  background: var(--dfws-lg-surface-strong, var(--dfws-surface-glass));
+  border: 1px solid var(--dfws-lg-border-chrome, var(--dfws-border-strong));
+  border-radius: 22px;
+  padding: 1rem 1.25rem;
+  backdrop-filter: var(--dfws-lg-backdrop-filter, var(--dfws-lg-blur, blur(22px) saturate(185%)));
+  -webkit-backdrop-filter: var(--dfws-lg-backdrop-filter, var(--dfws-lg-blur, blur(22px) saturate(185%)));
+  box-shadow: var(--dfws-lg-specular), var(--dfws-lg-shadow);
+}
+
+:root[data-dfws-app="dfwprofiler"][data-dfws-style="liquid-glass"] .card,
+:root[data-dfws-app="dfwprofiler"][data-dfws-style="liquid-glass"] .report-section {
+  background: var(--dfws-lg-surface, var(--dfws-surface));
+  border-color: var(--dfws-lg-border, var(--dfws-border));
+  box-shadow: var(--dfws-lg-card-specular), var(--dfws-lg-card-shadow);
+}
+
+/* Nothing OS */
+:root[data-dfws-app="dfwprofiler"][data-dfws-style="nothing"] body {
+  background: #000000 !important;
+}
+
+:root[data-dfws-app="dfwprofiler"][data-dfws-style="nothing"][data-dfws-scheme="light"] body {
+  background: #ffffff !important;
+}
+
+:root[data-dfws-app="dfwprofiler"][data-dfws-style="nothing"] .card,
+:root[data-dfws-app="dfwprofiler"][data-dfws-style="nothing"] .report-section {
+  background: #121212 !important;
+  border-color: #262626 !important;
+  box-shadow: none !important;
+}
+
+:root[data-dfws-app="dfwprofiler"][data-dfws-style="nothing"][data-dfws-scheme="light"] .card,
+:root[data-dfws-app="dfwprofiler"][data-dfws-style="nothing"][data-dfws-scheme="light"] .report-section {
+  background: #f5f5f5 !important;
+  border-color: #d4d4d4 !important;
+}
+
+/* Flat */
+:root[data-dfws-app="dfwprofiler"][data-dfws-style="flat"] .card,
+:root[data-dfws-app="dfwprofiler"][data-dfws-style="flat"] .report-section {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Neon */
+:root[data-dfws-app="dfwprofiler"][data-dfws-style="neon"] .card,
+:root[data-dfws-app="dfwprofiler"][data-dfws-style="neon"] .report-section {
+  border-color: color-mix(in srgb, var(--dfws-accent) 48%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--dfws-accent) 22%, transparent);
+}

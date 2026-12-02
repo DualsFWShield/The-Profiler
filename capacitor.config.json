@@ -1,0 +1,12 @@
+{
+    "android":  {
+                    "allowMixedContent":  true
+                },
+    "appName":  "DFWProfiler",
+    "server":  {
+                   "androidScheme":  "https"
+               },
+    "webDir":  "www",
+    "appId":  "be.dualsfwshield.dfwprofiler",
+    "bundledWebRuntime":  false
+}
