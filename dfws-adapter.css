@@ -50,24 +50,14 @@
 
 /* Nothing OS */
 :root[data-dfws-app="dfwprofiler"][data-dfws-style="nothing"] body {
-  background: #000000 !important;
-}
-
-:root[data-dfws-app="dfwprofiler"][data-dfws-style="nothing"][data-dfws-scheme="light"] body {
-  background: #ffffff !important;
+  background: var(--dfws-bg) !important;
 }
 
 :root[data-dfws-app="dfwprofiler"][data-dfws-style="nothing"] .card,
 :root[data-dfws-app="dfwprofiler"][data-dfws-style="nothing"] .report-section {
-  background: #121212 !important;
-  border-color: #262626 !important;
+  background: var(--dfws-surface) !important;
+  border-color: var(--dfws-border) !important;
   box-shadow: none !important;
-}
-
-:root[data-dfws-app="dfwprofiler"][data-dfws-style="nothing"][data-dfws-scheme="light"] .card,
-:root[data-dfws-app="dfwprofiler"][data-dfws-style="nothing"][data-dfws-scheme="light"] .report-section {
-  background: #f5f5f5 !important;
-  border-color: #d4d4d4 !important;
 }
 
 /* Flat */
